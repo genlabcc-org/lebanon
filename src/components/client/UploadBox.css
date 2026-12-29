@@ -1,0 +1,63 @@
+.upload__project {
+  height: 32px;
+  max-width: 180px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--admin-radius-sm);
+  background: var(--color-surface-warm);
+  color: var(--color-ink);
+  font: 500 13px / 1 var(--font-body);
+}
+/* Hidden but still reachable by keyboard */
+.upload__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.upload__drop {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 22px 16px;
+  border: 1.5px dashed var(--color-line);
+  border-radius: var(--admin-radius-sm);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.upload__drop:hover,
+.upload__drop.is-dragging {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
+}
+.upload__input:focus-visible + .upload__drop {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.upload__drop svg,
+.upload__drop strong {
+  color: var(--color-ink);
+}
+.upload__drop strong {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.upload__drop small,
+.upload__note {
+  font-size: 12px;
+}
+.upload__result {
+  color: var(--color-ink);
+  font-size: 13px;
+}
+.upload__result p {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.upload__note {
+  margin-top: 8px;
+}

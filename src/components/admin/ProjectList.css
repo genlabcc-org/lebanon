@@ -1,0 +1,100 @@
+.project-list {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: 12px;
+  border-radius: var(--admin-radius);
+  background: var(--color-surface-warm);
+}
+.project-list h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  padding-inline: 6px;
+}
+.project-list h2 span {
+  color: var(--color-body);
+  font: 400 13px / 1 var(--font-body);
+}
+.listing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: var(--admin-radius-sm);
+  transition: background-color 0.2s;
+}
+.listing:hover {
+  background: color-mix(in srgb, var(--color-surface) 60%, transparent);
+}
+.listing[aria-current] {
+  background: var(--color-surface);
+}
+.listing img {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+}
+.listing__text {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+}
+.listing__name,
+.listing__place {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.listing__name {
+  color: var(--color-ink);
+  font: 500 14px / 1.35 var(--font-heading);
+}
+.listing__place {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.listing__progress {
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.listing[aria-current] .listing__progress {
+  color: var(--color-ink);
+}
+
+/* On phones: one row of projects to swipe through, above the details */
+@media (max-width: 809.98px) {
+  .project-list {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    margin-inline: calc(var(--admin-gap) * -1);
+    padding: 0 var(--admin-gap);
+    overflow-x: auto;
+    border-radius: 0;
+    background: none;
+    scrollbar-width: none;
+  }
+  .project-list::-webkit-scrollbar,
+  .project-list h2 {
+    display: none;
+  }
+  .project-list section,
+  .project-list ul {
+    display: contents;
+  }
+  .project-list li {
+    flex: 0 0 216px;
+  }
+  .listing {
+    border: 1px solid transparent;
+    background: var(--color-surface-warm);
+  }
+  .listing[aria-current] {
+    border-color: var(--color-accent);
+  }
+}

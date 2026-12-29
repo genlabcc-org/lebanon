@@ -1,0 +1,99 @@
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--admin-gap);
+}
+.dashboard li + li {
+  border-top: 1px solid var(--color-surface-warm);
+}
+.dashboard__hint {
+  font-size: 13px;
+}
+
+.progress,
+.budget {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+}
+.progress {
+  grid-template-columns: 32px minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.6fr) 36px;
+  padding-block: 7px;
+}
+.budget {
+  grid-template-columns: 150px minmax(0, 1fr) 140px;
+  padding-block: 9px;
+}
+.budget .meter {
+  height: 10px;
+}
+.progress img {
+  height: 32px;
+  border-radius: 6px;
+}
+.progress__name {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.progress:hover .progress__name,
+.budget:hover .progress__name {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.progress__stage {
+  font-size: 13px;
+}
+.progress__value {
+  color: var(--color-ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.budget .progress__value {
+  font-size: 13px;
+}
+
+.dashboard__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block: 8px;
+  font-size: 13px;
+}
+.dashboard__row strong {
+  display: block;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+.dashboard__when {
+  flex: none;
+  text-align: right;
+}
+
+@media (max-width: 809.98px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .progress {
+    grid-template-columns: 32px minmax(0, 1fr) 36px;
+    gap: 2px 12px;
+  }
+  .progress img {
+    grid-row: span 2;
+  }
+  .progress .meter {
+    grid-column: 2;
+  }
+  .progress__stage {
+    display: none;
+  }
+  .budget {
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+  }
+  .budget .meter {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

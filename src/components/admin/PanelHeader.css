@@ -1,0 +1,86 @@
+.panel-header {
+  position: sticky;
+  top: var(--admin-gap);
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 12px 10px 16px;
+  border-radius: var(--admin-radius);
+}
+.panel-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-surface-warm);
+}
+/* Covers the strip and corners above the header, so content doesn't show there */
+.panel-header::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--admin-gap) * -1) 0 50%;
+  z-index: -1;
+  background: var(--admin-bg);
+}
+.panel-header__title {
+  min-width: 0;
+}
+.panel-header__title p {
+  font-size: 13px;
+}
+.panel-header__search {
+  flex: 0 1 320px;
+}
+
+.panel-header__open {
+  display: none;
+}
+
+@media (max-width: 809.98px) {
+  .panel-header {
+    position: relative;
+    top: 0;
+    min-height: 66px;
+    padding: 10px 10px 10px 16px;
+  }
+  .panel-header__open {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+  .panel-header__search {
+    display: none;
+    flex: 1;
+  }
+
+  /* While searching, or while a search is still filled in, only the bar shows */
+  .panel-header:is(.is-searching, :has(input:not(:placeholder-shown))) {
+    padding-left: 10px;
+  }
+  .panel-header:is(.is-searching, :has(input:not(:placeholder-shown))) .panel-header__search {
+    display: block;
+  }
+  .panel-header:is(.is-searching, :has(input:not(:placeholder-shown)))
+    :is(.panel-header__title, .panel-header__open) {
+    display: none;
+  }
+  .panel-header .search input {
+    height: 44px;
+  }
+  /* Always offer a way back to the title */
+  .panel-header .search > svg {
+    display: none;
+  }
+  .panel-header .search .search__clear.search__clear {
+    display: grid;
+    width: 44px;
+  }
+}

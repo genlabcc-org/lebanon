@@ -1,0 +1,46 @@
+.project-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--admin-gap);
+}
+.project-side {
+  display: grid;
+  gap: var(--admin-gap);
+}
+.phase-line {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 38px;
+  align-items: center;
+  gap: 12px;
+  padding-block: 7px;
+  color: var(--color-ink);
+}
+.phase-line__value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.info-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 7px;
+}
+.info-line strong {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.info-line span {
+  flex: none;
+  font-size: 13px;
+}
+.info-line + .info-line {
+  border-top: 1px solid var(--color-surface-warm);
+}
+
+@media (max-width: 809.98px) {
+  .project-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

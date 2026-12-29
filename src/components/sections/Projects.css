@@ -1,0 +1,38 @@
+.projects {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 52px;
+  padding-block: 120px 60px;
+}
+.projects__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  max-width: 670px;
+  text-align: center;
+}
+.projects__head h2 {
+  max-width: 600px;
+}
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+@media (max-width: 809.98px) {
+  .projects {
+    align-items: stretch;
+    gap: 32px;
+    padding-block: 64px 40px;
+  }
+  .projects__head {
+    align-self: center;
+  }
+  .projects > .btn {
+    align-self: center;
+  }
+}

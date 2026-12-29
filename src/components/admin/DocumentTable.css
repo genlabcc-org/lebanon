@@ -1,0 +1,23 @@
+.document-actions {
+  display: flex;
+  gap: 12px;
+}
+.document-actions a,
+.document-actions button {
+  color: var(--color-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.document-actions button {
+  color: var(--color-body);
+}
+.document-actions button:hover {
+  color: var(--color-ink);
+}
+@media (max-width: 809.98px) {
+  .document-actions a,
+  .document-actions button {
+    padding-block: 8px;
+  }
+}

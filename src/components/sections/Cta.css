@@ -1,0 +1,49 @@
+.cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  min-height: 517px;
+  padding: 50px;
+}
+.cta__image {
+  position: absolute;
+  inset: 0;
+  object-position: 50% 100%;
+}
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(270deg, transparent 45%, rgb(0 0 0 / 0.5));
+}
+.cta__text,
+.cta .btn {
+  position: relative;
+  z-index: 1;
+}
+.cta h2 {
+  margin-bottom: 20px;
+  color: var(--color-on-dark);
+}
+.cta p {
+  max-width: 576px;
+}
+
+@media (max-width: 809.98px) {
+  .cta {
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 24px;
+    min-height: 380px;
+    padding: 24px;
+  }
+  .cta::before {
+    background: rgb(0 0 0 / 0.4);
+  }
+  .cta h2 {
+    margin-bottom: 8px;
+  }
+}

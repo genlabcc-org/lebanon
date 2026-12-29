@@ -1,0 +1,20 @@
+.detail-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin-top: 10px;
+}
+.detail-list dt {
+  font-size: 12px;
+}
+.detail-list dd {
+  overflow-wrap: anywhere;
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+@media (max-width: 809.98px) {
+  .detail-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,0 +1,32 @@
+.project-photo {
+  position: relative;
+  height: clamp(320px, 48svh, 460px);
+  overflow: hidden;
+  border-radius: var(--admin-radius);
+  background: var(--color-ink-soft);
+}
+.project-photo img {
+  object-position: 50% 60%;
+}
+.project-photo__progress {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: grid;
+  gap: 6px;
+  width: 220px;
+  padding: 12px 14px;
+  border-radius: var(--admin-radius-sm);
+  background: rgb(0 0 0 / 0.6);
+  color: var(--color-on-dark);
+  font-size: 13px;
+}
+.project-photo__progress strong {
+  font: 700 22px / 1.2 var(--font-heading);
+}
+
+@media (max-width: 809.98px) {
+  .project-photo {
+    height: 230px;
+  }
+}
